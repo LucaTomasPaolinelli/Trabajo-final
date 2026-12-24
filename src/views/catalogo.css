@@ -23,3 +23,31 @@
   max-width: 1200px;
   margin: auto;
 }
+
+
+.filtros {
+  display: flex;
+  justify-content: start;
+  margin: 30px 0px 40px 320px;
+}
+
+.buscador {
+  width: 350px;
+  padding: 14px 18px;
+  background-color: #1e1e3a;
+  color: white;
+  border: 1px solid #3628d4;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: 0.3s;
+  outline: none;
+}
+
+.buscador::placeholder {
+  color: #ffffff6b;
+}
+
+.buscador:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 10px rgba(167, 139, 250, 0.2);
+}

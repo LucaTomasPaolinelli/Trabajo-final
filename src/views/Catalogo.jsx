@@ -6,11 +6,26 @@ const Catalogo = () => {
   const [juegos, setJuegos] = useState([])
   const [cargando, setCargando] = useState(true)
   const [busqueda, setBusqueda] = useState("")
+  const [genero, setGenero] = useState("Todos")
+  const [plataforma, setPlataforma] = useState("Todos")
+
+
+  const mostrarGeneros = () =>
+    ["Todos", "Shooter", "RPG", "Battle Royale", "Strategy", "MMORPG", "Sports", "Racing"].map((item) => (
+      <button
+        key={item}
+        className={genero === item ? "activo" : "no-activo"}
+        onClick={() => {
+          setGenero(item)
+          console.log("Seleccionaste:", item)
+        }}>
+        {item}
+      </button>
+    ))
 
 
   const juegosFiltrados = juegos.filter((juego) =>
-    juego.title.toLowerCase().includes(busqueda.toLowerCase()))
-
+    juego.title.toLowerCase().includes(busqueda.toLowerCase()) && (genero === "Todos" || (juego.genre || "").trim() === genero))
 
   useEffect(() => {
     const cargarJuegos = async () => {
@@ -24,12 +39,19 @@ const Catalogo = () => {
   return (
     <div className="catalogo">
       <h1>Nuestro Catálogo</h1>
-      <input
-        type="text"
-        placeholder="Escribe un juego..."
-        value={busqueda}
-        onChange={(e) => setBusqueda(e.target.value)}
-      />
+      <div className="filtros">
+        <input
+          className="buscador"
+          type="text"
+          placeholder="Escribe un juego..."
+          value={busqueda}
+          onChange={(e) => setBusqueda(e.target.value)}
+        />
+        <div className="categorias">
+          {mostrarGeneros()}
+        </div>
+      </div>
+
 
       {cargando ? (
         <p>Cargando videojuegos</p>
