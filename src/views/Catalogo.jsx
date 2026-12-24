@@ -9,23 +9,31 @@ const Catalogo = () => {
   const [genero, setGenero] = useState("Todos")
   const [plataforma, setPlataforma] = useState("Todos")
 
+  const mostrarPlataformas = () =>
+    ["Todos", "PC(Windows)", "Web Browser"].map((item) => (
+      <button
+        key={item}
+        className={plataforma === item ? "activo" : "no-activo"}
+        onClick={() => setPlataforma(item)}
+      >
+        {item}
+      </button>
+    ))
+
 
   const mostrarGeneros = () =>
     ["Todos", "Shooter", "RPG", "Battle Royale", "Strategy", "MMORPG", "Sports", "Racing"].map((item) => (
       <button
         key={item}
         className={genero === item ? "activo" : "no-activo"}
-        onClick={() => {
-          setGenero(item)
-          console.log("Seleccionaste:", item)
-        }}>
+        onClick={() => setGenero(item)}>
         {item}
       </button>
     ))
 
 
   const juegosFiltrados = juegos.filter((juego) =>
-    juego.title.toLowerCase().includes(busqueda.toLowerCase()) && (genero === "Todos" || (juego.genre || "").trim() === genero))
+    juego.title.toLowerCase().includes(busqueda.toLowerCase()) && (genero === "Todos" || (juego.genre || "").trim() === genero) && (plataforma === "Todos" || (juego.platform || "").trim() === plataforma))
 
   useEffect(() => {
     const cargarJuegos = async () => {
@@ -49,6 +57,9 @@ const Catalogo = () => {
         />
         <div className="categorias">
           {mostrarGeneros()}
+        </div>
+        <div className="categorias">
+          {mostrarPlataformas()}
         </div>
       </div>
 
