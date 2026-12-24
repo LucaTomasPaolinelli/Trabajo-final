@@ -8,6 +8,10 @@ const Catalogo = () => {
   const [busqueda, setBusqueda] = useState("")
 
 
+  const juegosFiltrados = juegos.filter((juego) =>
+    juego.title.toLowerCase().includes(busqueda.toLowerCase()))
+
+
   useEffect(() => {
     const cargarJuegos = async () => {
       const data = await obtenerJuegos();
@@ -31,12 +35,15 @@ const Catalogo = () => {
         <p>Cargando videojuegos</p>
       ) : (
         <div className="contenedor-juegos">
-          {juegos.map((juego) => (
-            <Card key={juego.id} juego={juego} />
-          ))}
+          {juegosFiltrados.length > 0 ? (
+            juegosFiltrados.map((juego) => (
+              <Card key={juego.id} juego={juego} />
+            ))
+          ) : <p> No se encontraron juegos</p>
+          }
         </div>
       )}
     </div>
   );
-};
+}
 export { Catalogo }
