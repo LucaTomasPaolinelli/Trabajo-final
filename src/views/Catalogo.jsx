@@ -8,9 +8,10 @@ const Catalogo = () => {
   const [busqueda, setBusqueda] = useState("")
   const [genero, setGenero] = useState("Todos")
   const [plataforma, setPlataforma] = useState("Todos")
+  const [verTodos, setVerTodos] = useState(false)
 
   const mostrarPlataformas = () =>
-    ["Todos", "PC(Windows)", "Web Browser"].map((item) => (
+    ["Todos", "PC (Windows)", "Web Browser"].map((item) => (
       <button
         key={item}
         className={plataforma === item ? "activo" : "no-activo"}
@@ -21,15 +22,25 @@ const Catalogo = () => {
     ))
 
 
-  const mostrarGeneros = () =>
-    ["Todos", "Shooter", "RPG", "Battle Royale", "Strategy", "MMORPG", "Sports", "Racing"].map((item) => (
+  const mostrarGeneros = () => {
+    const generos = [
+      "Todos", "Shooter", "RPG", "Battle Royale",
+      "Strategy", "MMORPG", "Sports", "Racing",
+      "ARPG", "Action RPG", "MMOARPG", "Fighting",
+      "Simulation", "Card", "Social", "MMO",
+      "MOBA", "Card Game", "Dungeon Crawler",
+      "Action Game", "Action", "Fantasy"
+    ];
+    const generosVisibles = verTodos ? generos : generos.slice(0, 8)
+    return generosVisibles.map((item) =>
       <button
         key={item}
         className={genero === item ? "activo" : "no-activo"}
         onClick={() => setGenero(item)}>
         {item}
-      </button>
-    ))
+      </button>)
+  }
+
 
 
   const juegosFiltrados = juegos.filter((juego) =>
@@ -47,36 +58,48 @@ const Catalogo = () => {
   return (
     <div className="catalogo">
       <h1>Nuestro Catálogo</h1>
-      <div className="filtros">
-        <input
-          className="buscador"
-          type="text"
-          placeholder="Escribe un juego..."
-          value={busqueda}
-          onChange={(e) => setBusqueda(e.target.value)}
-        />
-        <div className="categorias">
-          {mostrarGeneros()}
+      <div className="contenido-catalogo">
+        <div className="filtros">
+          <h2>Filtra tus videojuegos</h2>
+          <input
+            className="buscador"
+            type="text"
+            placeholder="Escribe un juego..."
+            value={busqueda}
+            onChange={(e) => setBusqueda(e.target.value)}
+          />
+          <h3>Categorias</h3>
+          <div className="categorias">
+            {mostrarGeneros()}
+            <button
+              className="ver-mas"
+              onClick={() => setVerTodos(!verTodos)}
+            >
+              {verTodos ? "Ver menos" : "Ver mas"}
+            </button>
+          </div>
+          <h3>Plataformas</h3>
+          <div className="categorias">
+            {mostrarPlataformas()}
+          </div>
         </div>
-        <div className="categorias">
-          {mostrarPlataformas()}
-        </div>
+
+
+        {cargando ? (
+          <p>Cargando videojuegos</p>
+        ) : (
+          <div className="contenedor-juegos">
+            {juegosFiltrados.length > 0 ? (
+              juegosFiltrados.map((juego) => (
+                <Card key={juego.id} juego={juego} />
+              ))
+            ) : <p> No se encontraron juegos</p>
+            }
+          </div>
+        )}
       </div>
-
-
-      {cargando ? (
-        <p>Cargando videojuegos</p>
-      ) : (
-        <div className="contenedor-juegos">
-          {juegosFiltrados.length > 0 ? (
-            juegosFiltrados.map((juego) => (
-              <Card key={juego.id} juego={juego} />
-            ))
-          ) : <p> No se encontraron juegos</p>
-          }
-        </div>
-      )}
     </div>
+
   );
 }
 export { Catalogo }
