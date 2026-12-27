@@ -9,6 +9,7 @@ const Catalogo = () => {
   const [genero, setGenero] = useState("Todos")
   const [plataforma, setPlataforma] = useState("Todos")
   const [verTodos, setVerTodos] = useState(false)
+  const [misJuegos, setMisJuegos] = useState([]);
 
   const mostrarPlataformas = () =>
     ["Todos", "PC (Windows)", "Web Browser"].map((item) => (
@@ -50,6 +51,8 @@ const Catalogo = () => {
     const cargarJuegos = async () => {
       const data = await obtenerJuegos();
       setJuegos(data);
+      const guardados = JSON.parse(localStorage.getItem("misJuegos")) || [];
+      setMisJuegos(guardados);
       setCargando(false);
     };
     cargarJuegos()
