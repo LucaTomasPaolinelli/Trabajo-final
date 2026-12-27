@@ -43,8 +43,8 @@ const Catalogo = () => {
   }
 
 
-
-  const juegosFiltrados = juegos.filter((juego) =>
+  const todosLosJuegos = [...juegos, ...misJuegos]
+  const juegosFiltrados = todosLosJuegos.filter((juego) =>
     juego.title.toLowerCase().includes(busqueda.toLowerCase()) && (genero === "Todos" || (juego.genre || "").trim() === genero) && (plataforma === "Todos" || (juego.platform || "").trim() === plataforma))
 
   useEffect(() => {

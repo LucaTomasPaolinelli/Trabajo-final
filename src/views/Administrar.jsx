@@ -5,7 +5,9 @@ import { Card } from "../componentes/Cards";
 
 
 const Administrar = () => {
-  const [juegos, setJuegos] = useState([])
+  const [juegos, setJuegos] = useState(() => {
+    return JSON.parse(localStorage.getItem("misJuegos")) || [];
+  })
   const [nombre, setNombre] = useState("");
   const [genero, setGenero] = useState("");
   const [plataforma, setPlataforma] = useState("");
@@ -21,11 +23,15 @@ const Administrar = () => {
   }
 
   const eliminarJuego = (id) => {
-    setJuegos(juegos.filter((juego) => juego.id !== id))
+    const juegosActualizados = juegos.filter((juego) => juego.id !== id)
+    setJuegos(juegosActualizados)
+    localStorage.setItem("misJuegos", JSON.stringify(juegosActualizados))
   }
 
   const agregarJuego = (e) => {
     e.preventDefault()
+
+    let juegosActualizados;
 
     const nuevoJuego = {
       id: modificar || crypto.randomUUID(),
@@ -34,10 +40,12 @@ const Administrar = () => {
       platform: plataforma,
       thumbnail: imagen
     }
-    if (modificar) { setJuegos(juegos.map((juego) => juego.id === modificar ? nuevoJuego : juego)) }
+    if (modificar) { juegosActualizados = juegos.map((juego) => juego.id === modificar ? nuevoJuego : juego) }
     else {
-      setJuegos([...juegos, nuevoJuego])
+      juegosActualizados = [...juegos, nuevoJuego]
     }
+    localStorage.setItem("misJuegos", JSON.stringify(juegosActualizados));
+    setJuegos(juegosActualizados)
     setModificar(null)
     console.log(nuevoJuego)
     setNombre("")
