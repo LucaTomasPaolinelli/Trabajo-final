@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Card } from "../componentes/Cards";
+import "../views/administrar.css"
 
 
 
@@ -99,10 +100,9 @@ const Administrar = () => {
           juegos.map((juego) => (
             <div key={juego.id}>
               <Card juego={juego}> </Card>
-              <button onClick={() => eliminarJuego(juego.id)}> Eliminar</button>
-              <button
+              <button className="btn-eliminar" onClick={() => eliminarJuego(juego.id)}> Eliminar</button>
+              <button className="btn-editar"
                 onClick={() => modificarJuego(juego)}
-
               >
                 Editar
               </button>

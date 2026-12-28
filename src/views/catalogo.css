@@ -4,7 +4,7 @@
   padding: 0;
 }
 
-/* CONTENEDOR GENERAL */
+
 .catalogo {
   background-color: #10101c;
   min-height: 100vh;
@@ -12,13 +12,13 @@
   color: white;
 }
 
-/* TÍTULO */
+
 .catalogo h1 {
   text-align: center;
   margin: 0 auto 35px;
 }
 
-/* DISTRIBUCIÓN DE FILTROS Y JUEGOS */
+
 .contenido-catalogo {
   display: flex;
   align-items: flex-start;
@@ -26,7 +26,7 @@
   width: 100%;
 }
 
-/* PANEL DE FILTROS */
+
 .filtros {
   display: flex;
   flex-direction: column;
@@ -40,7 +40,7 @@
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
 }
 
-/* BUSCADOR */
+
 .buscador {
   display: block;
   width: 100%;
@@ -65,7 +65,7 @@
   box-shadow: 0 0 10px rgba(167, 139, 250, 0.2);
 }
 
-/* CATEGORÍAS Y PLATAFORMAS */
+
 .categorias {
   display: flex;
   justify-content: start;
@@ -99,7 +99,6 @@
   box-shadow: 0 0 12px rgba(139, 92, 246, 0.35);
 }
 
-/* BOTÓN VER MÁS */
 button.ver-mas {
   padding: 10px 20px;
   border: 1px solid #8b5cf6;
@@ -117,7 +116,6 @@ button.ver-mas:hover {
   color: white;
 }
 
-/* CONTENEDOR DE VIDEOJUEGOS */
 .contenedor-juegos {
   flex: 1;
   min-width: 0;
