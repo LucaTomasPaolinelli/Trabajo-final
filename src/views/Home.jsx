@@ -5,16 +5,16 @@ import { Card } from "../componentes/Cards.jsx";
 import "./Home.css"
 
 const Home = () => {
-  const [Juegos, setJuegos] = useState([]);
+  const [Juegos, setJuegos] = useState([])
 
   useEffect(() => {
     const cargarJuegos = async () => {
-      const data = await obtenerJuegos();
+      const data = await obtenerJuegos()
       console.log(data)
-      setJuegos(data);
+      setJuegos(data)
     };
 
-    cargarJuegos();
+    cargarJuegos()
   }, []);
 
   return (

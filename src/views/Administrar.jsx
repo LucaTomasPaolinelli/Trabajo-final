@@ -7,12 +7,12 @@ import "../views/administrar.css"
 
 const Administrar = () => {
   const [juegos, setJuegos] = useState(() => {
-    return JSON.parse(localStorage.getItem("misJuegos")) || [];
+    return JSON.parse(localStorage.getItem("misJuegos")) || []
   })
-  const [nombre, setNombre] = useState("");
-  const [genero, setGenero] = useState("");
-  const [plataforma, setPlataforma] = useState("");
-  const [imagen, setImagen] = useState("");
+  const [nombre, setNombre] = useState("")
+  const [genero, setGenero] = useState("")
+  const [plataforma, setPlataforma] = useState("")
+  const [imagen, setImagen] = useState("")
   const [modificar, setModificar] = useState(null)
 
   const modificarJuego = (juego) => {
@@ -45,7 +45,7 @@ const Administrar = () => {
     else {
       juegosActualizados = [...juegos, nuevoJuego]
     }
-    localStorage.setItem("misJuegos", JSON.stringify(juegosActualizados));
+    localStorage.setItem("misJuegos", JSON.stringify(juegosActualizados))
     setJuegos(juegosActualizados)
     setModificar(null)
     console.log(nuevoJuego)
