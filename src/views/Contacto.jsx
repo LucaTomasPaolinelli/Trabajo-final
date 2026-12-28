@@ -1,3 +1,5 @@
+import "../views/contacto.css"
+
 const Contacto = () => {
   return <>
     <div className="contacto">

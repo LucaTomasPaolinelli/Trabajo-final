@@ -1,0 +1,76 @@
+.contacto {
+  background-color: #10101c;
+  color: white;
+  min-height: 100vh;
+  padding: 50px 20px;
+}
+
+.contacto-info {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.contacto-info h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.contacto-info p {
+  color: #aaa9c5;
+}
+
+.formulario-contacto {
+  background-color: #20203b;
+  max-width: 550px;
+  margin: auto;
+  padding: 30px;
+  border-radius: 15px;
+  border: 1px solid #39365c;
+}
+
+.formulario-contacto form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.formulario-contacto input,
+.formulario-contacto textarea {
+  background-color: #15152b;
+  color: white;
+  border: 1px solid #39365c;
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 15px;
+  outline: none;
+}
+
+.formulario-contacto textarea {
+  min-height: 150px;
+  resize: none;
+}
+
+.formulario-contacto input:focus,
+.formulario-contacto textarea:focus {
+  border-color: #8b5cf6;
+}
+
+.formulario-contacto input::placeholder,
+.formulario-contacto textarea::placeholder {
+  color: #aaa9c5;
+}
+
+.formulario-contacto button {
+  background-color: #8b5cf6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.formulario-contacto button:hover {
+  background-color: #7041d8;
+}
