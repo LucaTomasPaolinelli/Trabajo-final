@@ -25,3 +25,13 @@
   max-width: 1200px;
   margin: auto;
 }
+
+@media (max-width: 768px) {
+  .home {
+    padding: 20px;
+  }
+
+  .contenedor-juegos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -74,3 +74,14 @@
 .formulario-contacto button:hover {
   background-color: #7041d8;
 }
+
+@media (max-width: 768px) {
+  .formulario-contacto {
+    width: 90%;
+    padding: 20px;
+  }
+
+  .contacto-info h1 {
+    font-size: 25px;
+  }
+}

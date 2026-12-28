@@ -123,3 +123,19 @@ button.ver-mas:hover {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 25px;
 }
+
+@media (max-width: 768px) {
+  .contenedor-juegos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filtros {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .contenedor-juegos {
+    grid-template-columns: 1fr;
+  }
+}

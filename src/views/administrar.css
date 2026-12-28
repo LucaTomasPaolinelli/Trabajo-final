@@ -131,3 +131,14 @@
 .btn-editar:hover {
   background-color: #7041d8;
 }
+
+@media (max-width: 768px) {
+  .mis-videojuegos .contenedor-juegos {
+    grid-template-columns: 1fr;
+  }
+
+  .formulario {
+    width: 90%;
+    padding: 20px;
+  }
+}
